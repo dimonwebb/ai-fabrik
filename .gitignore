@@ -32,6 +32,8 @@ celerybeat-schedule
 
 # Docker
 .docker/
+gitlab/
+gitlab-runner/config/
 
 # Alembic cache
 migrations/__pycache__/
