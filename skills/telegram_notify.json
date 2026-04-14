@@ -1,0 +1,11 @@
+{
+  "name": "telegram_notify",
+  "title": "Telegram Notifications",
+  "description": "Отправка уведомлений о завершении/ошибке прогона в Telegram.",
+  "default_enabled": false,
+  "config_schema": {
+    "bot_token": "",
+    "chat_id": ""
+  },
+  "prompt_hint": "Внешний сервис уведомлений."
+}

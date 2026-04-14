@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fabrik Control Room</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <main class="container">
+    <section class="hero">
+      <h1>Fabrik Control Room</h1>
+      <p>Ставьте задачу PM, отслеживайте очередь и прогресс распределения по агентам в реальном времени.</p>
+      <a href="/skills" class="btn-ghost" style="margin-top: 12px;">Управление навыками</a>
+    </section>
+
+    <section class="panel">
+      <h2>Новая задача</h2>
+      <form action="/runs" method="post" class="task-form" enctype="multipart/form-data">
+        <label>
+          Задача для оркестратора
+          <textarea name="task" required placeholder="Например: разработать API, покрыть тестами, подготовить план релиза"></textarea>
+        </label>
+        <div class="form-row">
+          <label>
+            Модель
+            <input type="text" name="model" value="{{ default_model }}" required />
+          </label>
+          <label>
+            Макс. итераций PM
+            <input type="number" name="max_iterations" min="1" max="12" value="{{ default_iterations }}" required />
+          </label>
+        </div>
+        <label>
+          Файлы ТЗ/контекста
+          <input type="file" name="files" multiple />
+        </label>
+        <label>
+          <input type="checkbox" name="self_mode" />
+          Разрешить self-mode (фабрика может улучшать свой код при включенном skill `self_refactor`)
+        </label>
+        <button type="submit" class="btn-primary">Запустить команду</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Очередь и история прогонов</h2>
+        <button class="btn-ghost" id="refreshRunsBtn" type="button">Обновить</button>
+      </div>
+      <div class="table-wrap">
+        <table id="runsTable">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Статус</th>
+              <th>Модель</th>
+              <th>Итерации</th>
+              <th>Создано</th>
+              <th>Действие</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for run in runs %}
+            <tr>
+              <td class="mono">{{ run.id }}</td>
+              <td><span class="status status-{{ run.status }}">{{ run.status }}</span></td>
+              <td class="mono">{{ run.model }}</td>
+              <td>{{ run.max_iterations }}</td>
+              <td class="mono">{{ run.created_at }}</td>
+              <td><a href="/runs/{{ run.id }}" class="link">Открыть</a></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

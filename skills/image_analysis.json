@@ -1,0 +1,10 @@
+{
+  "name": "image_analysis",
+  "title": "Image Analysis",
+  "description": "Анализ изображений по URL через vision-модель OpenAI.",
+  "default_enabled": true,
+  "config_schema": {
+    "vision_model": "gpt-4.1-mini"
+  },
+  "prompt_hint": "Если в задаче есть ссылки на изображения, можно добавить визуальный анализ в отчет."
+}

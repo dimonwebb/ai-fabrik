@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Run {{ run.id }}</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body data-run-id="{{ run.id }}">
+  <div class="bg-grid"></div>
+  <main class="container">
+    <section class="hero compact">
+      <h1>Run {{ run.id }}</h1>
+      <p id="runStatusLine">Статус: {{ run.status }}</p>
+      <a href="/" class="btn-ghost">Назад к очереди</a>
+    </section>
+
+    <section class="panel">
+      <h2>Задача</h2>
+      <p id="userTask">{{ run.user_task }}</p>
+      <p><strong>Objective:</strong> <span id="objectiveText">{{ run.objective or '-' }}</span></p>
+      <p><strong>PM summary:</strong> <span id="pmSummaryText">{{ run.pm_summary or '-' }}</span></p>
+      <p><strong>Self mode:</strong> <span id="selfModeText">{{ run.self_mode }}</span></p>
+      <p><strong>Workspace:</strong> <span id="workspacePathText">{{ run.workspace_path or '-' }}</span></p>
+      <p><strong>Tokens:</strong> <span id="tokensText">{{ run.total_tokens }} (in={{ run.prompt_tokens }}, out={{ run.completion_tokens }})</span></p>
+    </section>
+
+    <section class="panel">
+      <h2>Граф исполнения</h2>
+      <div class="graph-lane">
+        <div class="graph-node" data-node="pm_plan">PM Plan</div>
+        <div class="graph-arrow">→</div>
+        <div class="graph-node" data-node="dispatch">Dispatch</div>
+        <div class="graph-arrow">→</div>
+        <div class="graph-node" data-node="execute_workers">Workers Execute</div>
+        <div class="graph-arrow">→</div>
+        <div class="graph-node" data-node="pm_review">PM Review</div>
+      </div>
+    </section>
+
+    <section class="split">
+      <div class="panel">
+        <h2>Команда</h2>
+        <div id="teamGrid" class="cards"></div>
+      </div>
+      <div class="panel">
+        <h2>Назначения</h2>
+        <div id="assignmentsList" class="list"></div>
+      </div>
+    </section>
+
+    <section class="split">
+      <div class="panel">
+        <h2>Документы ТЗ</h2>
+        <div id="documentsList" class="list"></div>
+      </div>
+      <div class="panel">
+        <h2>Уточняющие вопросы</h2>
+        <div id="questionsList" class="list"></div>
+      </div>
+    </section>
+
+    <section class="split">
+      <div class="panel">
+        <h2>Отчеты сотрудников</h2>
+        <div id="reportsList" class="list"></div>
+      </div>
+      <div class="panel">
+        <h2>События оркестратора</h2>
+        <div id="eventsList" class="list"></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Артефакты сборки и доставки</h2>
+      <div id="artifactsList" class="list"></div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

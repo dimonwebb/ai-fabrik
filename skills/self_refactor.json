@@ -1,0 +1,11 @@
+{
+  "name": "self_refactor",
+  "title": "Self Refactor",
+  "description": "Разрешает фабрике работать в собственном репозитории и улучшать себя.",
+  "default_enabled": false,
+  "config_schema": {
+    "allow_self_mode": false,
+    "repo_path": "/app"
+  },
+  "prompt_hint": "Для self_mode разрешается писать изменения в код фабрики при явном запросе пользователя."
+}

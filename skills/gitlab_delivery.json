@@ -1,0 +1,23 @@
+{
+  "name": "gitlab_delivery",
+  "title": "GitLab Delivery",
+  "description": "Публикация результатов из workspace в GitLab (commit + optional MR + auto redeploy via GitLab CI).",
+  "default_enabled": false,
+  "config_schema": {
+    "api_url": "http://gitlab:8929/api/v4",
+    "private_token": "",
+    "project_id": "",
+    "default_branch": "main",
+    "branch_prefix": "fabrik/run",
+    "create_merge_request": true,
+    "direct_push": false,
+    "auto_merge_mr": false,
+    "ensure_gitlab_ci": true,
+    "deploy_stage_enabled": true,
+    "deploy_host": "",
+    "deploy_user": "",
+    "deploy_path": "",
+    "deploy_ssh_key_var": "DEPLOY_SSH_KEY"
+  },
+  "prompt_hint": "После успешной сборки результаты можно отправить в GitLab как commit/MR и запустить автопередеплой через GitLab CI."
+}

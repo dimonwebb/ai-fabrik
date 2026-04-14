@@ -1,0 +1,11 @@
+{
+  "name": "internet_search",
+  "title": "Internet Search",
+  "description": "Поиск свежей информации в интернете для аналитики и уточнения фактов.",
+  "default_enabled": true,
+  "config_schema": {
+    "max_results": 5,
+    "region": "wt-wt"
+  },
+  "prompt_hint": "Можно выполнить интернет-поиск по ключевым запросам и опереться на найденные источники."
+}

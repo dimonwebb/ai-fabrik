@@ -1,0 +1,85 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: fabrik-web
+    command: ["/app/docker/entrypoint-web.sh"]
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      OPENAI_MODEL: ${OPENAI_MODEL}
+      MAX_PM_ITERATIONS: ${MAX_PM_ITERATIONS}
+      POSTGRES_HOST: ${POSTGRES_HOST}
+      POSTGRES_PORT: ${POSTGRES_PORT}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+      REDIS_HOST: ${REDIS_HOST}
+      REDIS_PORT: ${REDIS_PORT}
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+      APP_HOST: ${APP_HOST}
+      APP_PORT: ${APP_PORT}
+      WORKSPACE_ROOT: ${WORKSPACE_ROOT}
+      UPLOAD_ROOT: ${UPLOAD_ROOT}
+      GITLAB_API_URL: ${GITLAB_API_URL}
+      GITLAB_PRIVATE_TOKEN: ${GITLAB_PRIVATE_TOKEN}
+      GITLAB_PROJECT_ID: ${GITLAB_PROJECT_ID}
+    ports:
+      - "${DOCKER_WEB_PORT}:${APP_PORT}"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./workspaces:${WORKSPACE_ROOT}
+      - ./uploads:${UPLOAD_ROOT}
+    depends_on:
+      - gitlab
+
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: fabrik-worker
+    command: ["/app/docker/entrypoint-worker.sh"]
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      OPENAI_MODEL: ${OPENAI_MODEL}
+      MAX_PM_ITERATIONS: ${MAX_PM_ITERATIONS}
+      POSTGRES_HOST: ${POSTGRES_HOST}
+      POSTGRES_PORT: ${POSTGRES_PORT}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+      REDIS_HOST: ${REDIS_HOST}
+      REDIS_PORT: ${REDIS_PORT}
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+      WORKSPACE_ROOT: ${WORKSPACE_ROOT}
+      UPLOAD_ROOT: ${UPLOAD_ROOT}
+      GITLAB_API_URL: ${GITLAB_API_URL}
+      GITLAB_PRIVATE_TOKEN: ${GITLAB_PRIVATE_TOKEN}
+      GITLAB_PROJECT_ID: ${GITLAB_PROJECT_ID}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./workspaces:${WORKSPACE_ROOT}
+      - ./uploads:${UPLOAD_ROOT}
+    depends_on:
+      - gitlab
+
+  gitlab:
+    image: gitlab/gitlab-ce:17.9.1-ce.0
+    container_name: fabrik-gitlab
+    hostname: gitlab
+    shm_size: "512m"
+    environment:
+      GITLAB_OMNIBUS_CONFIG: |
+        external_url 'http://gitlab:8929'
+        gitlab_rails['initial_root_password'] = '${GITLAB_ROOT_PASSWORD}'
+        puma['worker_processes'] = 0
+      GITLAB_ROOT_PASSWORD: ${GITLAB_ROOT_PASSWORD}
+    ports:
+      - "${GITLAB_WEB_PORT}:8929"
+      - "${GITLAB_SSH_PORT}:22"
+    volumes:
+      - ./gitlab/config:/etc/gitlab
+      - ./gitlab/logs:/var/log/gitlab
+      - ./gitlab/data:/var/opt/gitlab

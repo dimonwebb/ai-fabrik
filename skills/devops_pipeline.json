@@ -1,0 +1,12 @@
+{
+  "name": "devops_pipeline",
+  "title": "DevOps Pipeline",
+  "description": "Применение file changes, запуск build/test команд в workspace и публикация build-логов.",
+  "default_enabled": true,
+  "config_schema": {
+    "enabled_for_all_runs": true,
+    "max_commands": 8,
+    "command_timeout_sec": 180
+  },
+  "prompt_hint": "Можно предлагать file_changes и commands для реальной сборки в рабочей директории."
+}

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skills Control</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <main class="container">
+    <section class="hero compact">
+      <h1>Skills Control</h1>
+      <p>Управление включением и конфигурацией навыков фабрики агентов.</p>
+      <a href="/" class="btn-ghost">Назад к задачам</a>
+    </section>
+
+    <section class="panel">
+      <div class="cards">
+        {% for s in skills %}
+        <article class="card">
+          <h3>{{ s.title }} <span class="mono">({{ s.name }})</span></h3>
+          <p>{{ s.description }}</p>
+          <p class="mono">hint: {{ s.prompt_hint }}</p>
+
+          <form action="/skills/{{ s.name }}" method="post" class="task-form">
+            <label>
+              <input type="checkbox" name="enabled" {% if s.enabled %}checked{% endif %} />
+              Включен
+            </label>
+            <label>
+              Config (JSON)
+              <textarea name="config_json">{{ s.config | tojson(indent=2) }}</textarea>
+            </label>
+            <button type="submit" class="btn-primary">Сохранить</button>
+          </form>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+  </main>
+</body>
+</html>
