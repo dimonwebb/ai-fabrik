@@ -29,8 +29,8 @@ services:
     extra_hosts:
       - "host.docker.internal:host-gateway"
     volumes:
-      - ./workspaces:${WORKSPACE_ROOT}
-      - ./uploads:${UPLOAD_ROOT}
+      - workspaces_data:${WORKSPACE_ROOT}
+      - uploads_data:${UPLOAD_ROOT}
     depends_on:
       - gitlab
 
@@ -60,8 +60,8 @@ services:
     extra_hosts:
       - "host.docker.internal:host-gateway"
     volumes:
-      - ./workspaces:${WORKSPACE_ROOT}
-      - ./uploads:${UPLOAD_ROOT}
+      - workspaces_data:${WORKSPACE_ROOT}
+      - uploads_data:${UPLOAD_ROOT}
     depends_on:
       - gitlab
 
@@ -98,3 +98,5 @@ volumes:
   gitlab_logs:
   gitlab_data:
   gitlab_runner_config:
+  workspaces_data:
+  uploads_data:
